@@ -1,0 +1,48 @@
+{
+  "actorSpecification": 1,
+  "categories": [
+    "BUSINESS",
+    "AUTOMATION",
+    "DEVELOPER_TOOLS"
+  ],
+  "defaultRunOptions": {
+    "build": "latest",
+    "memoryMbytes": 2048,
+    "timeoutSecs": 3600
+  },
+  "description": "Watches your Upwork job searches and returns ONLY jobs you have not seen before — filtered by job type, budget floor and exclusion keywords. Upwork's own alerts arrive hours late and cannot filter by budget. Run it on a schedule: every run is a clean delta. No login needed.",
+  "dockerfile": "../Dockerfile",
+  "inputSchema": "./input_schema.json",
+  "meta": {
+    "description": "Pay-per-event: $0.005 search-check per search loaded + $0.003 per NEW job delivered. Runs that find nothing new cost the search-checks only — you never pay twice for the same job feed."
+  },
+  "name": "upwork-job-alerts-monitor",
+  "pricingInfos": [
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "job-new": {
+            "eventDescription": "One new Upwork job delivered: matches your searches and filters, and was not returned by any previous run of this configuration.",
+            "eventPriceUsd": 0.003,
+            "eventTitle": "New job delivered",
+            "isPrimaryEvent": true
+          },
+          "search-check": {
+            "eventDescription": "One Upwork job search loaded in a real browser through a residential proxy and diffed against your saved delta state.",
+            "eventPriceUsd": 0.005,
+            "eventTitle": "Search check",
+            "isPrimaryEvent": false
+          }
+        }
+      }
+    }
+  ],
+  "readme": "../README.md",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "title": "Upwork Job Alerts — Only New Jobs, Budget Filters (No Login)",
+  "version": "1.0",
+  "outputSchema": "./output_schema.json"
+}
